@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bluemarble</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 40px 15px;
+            margin: 0;
+        }
+
+        .card {
+            background: #fff;
+            display: inline-block;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #0b3d91;
+        }
+
+        h2 {
+            color: #0b3d91;
+        }
+
+        .login-form {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #0b3d91;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #072c6c;
+        }
+
+        .info {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .label {
+            color: #666;
+        }
+
+        .value {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .error {
+            color: #c62828;
+        }
+
+        .success {
+            color: #16803c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        hr {
+            margin: 25px 0;
+            border: 0;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Bluemarble Login</h1>
+
+        <form id="loginForm" class="login-form">
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="loginMessage" role="status"></p>
+
+        <hr>
+
+        <h1 id="message">Loading...</h1>
+
+        <p class="info">
+            <span class="label">This is running by pod:</span>
+            <span class="value" id="pod">-</span>
+        </p>
+
+        <p class="info">
+            <span class="label">App version:</span>
+            <span class="value" id="version">-</span>
+        </p>
+
+        <p class="info">
+            <span class="label">You are visitor number:</span>
+            <span class="value" id="visits">-</span>
+        </p>
+
+        <p class="error" id="error" role="alert"></p>
+
+    </div>
+
+    <script>
+
+        async function loadVisits() {
+
+            document.getElementById("error").innerText = "";
+
+            try {
+
+                const response = await fetch("/api/visits", {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error("API returned " + response.status);
+                }
+
+                const data = await response.json();
+
+                document.getElementById("message").innerText =
+                    data.message;
+
+                document.getElementById("pod").innerText =
+                    data.pod;
+
+                document.getElementById("version").innerText =
+                    data.version;
+
+                document.getElementById("visits").innerText =
+                    data.visits;
+
+            } catch (err) {
+
+                document.getElementById("message").innerText =
+                    "Bluemarble";
+
+                document.getElementById("pod").innerText = "-";
+                document.getElementById("version").innerText = "-";
+                document.getElementById("visits").innerText = "-";
+
+                document.getElementById("error").innerText =
+                    "Could not reach API: " + err.message;
+
+            }
+
+        }
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const username =
+                    document.getElementById("username").value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const loginMessage =
+                    document.getElementById("loginMessage");
+
+                loginMessage.innerText = "";
+                loginMessage.className = "";
+
+                try {
+
+                    const response = await fetch("/api/login", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            username: username,
+                            password: password
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(
+                            response.status === 401
+                                ? "Invalid username or password"
+                                : "Login service unavailable"
+                        );
+                    }
+
+                    loginMessage.innerText = "Login Successful!";
+                    loginMessage.className = "success";
+
+                    document.getElementById("password").value = "";
+
+                    await loadVisits();
+
+                } catch (err) {
+
+                    loginMessage.innerText = err.message;
+                    loginMessage.className = "error";
+
+                }
+
+            });
+
+        loadVisits();
+
+    </script>
+
+</body>
+
+</html>
