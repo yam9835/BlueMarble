@@ -99,3 +99,145 @@
 - Capture deployment screenshots for PROOF.md.
 
 ---
+## Day 3 - 25 December 2026
+
+### Tasks Completed
+- Updated the Python Flask API with login authentication functionality.
+- Configured the API Deployment to reference Kubernetes Secrets.
+- Validated the Helm chart using helm lint.
+- Successfully rendered the Kubernetes manifests using helm template.
+- Verified the API, frontend, and Redis resource configurations.
+- Reviewed the Redis NetworkPolicy requirement.
+- Worked on restricting Redis access to API pods only.
+
+### Commands Used
+- helm lint ./bluemarble -f ./bluemarble/values-dev.yaml
+- helm template bluemarble ./bluemarble -f ./bluemarble/values-dev.yaml
+- kubectl get pods -n ingress-nginx
+- kubectl get events -n ingress-nginx --sort-by=.lastTimestamp
+- minikube image ls
+
+### Issues Faced
+- Encountered ImagePullBackOff while enabling the Minikube Ingress addon.
+- Identified a TLS certificate verification error during image downloads.
+- The Ingress admission pods could not start successfully.
+- Redis NetworkPolicy was missing from the rendered Helm manifests.
+
+### Debugging Performed
+- Investigated Kubernetes pod events to identify the Ingress image pull failure.
+- Verified that the required Ingress images were available inside Minikube.
+- Confirmed that Helm lint passed with zero failed charts.
+- Reviewed the missing NetworkPolicy configuration.
+
+### Pending Tasks
+- Verify the Redis NetworkPolicy template.
+- Create the Bluemarble namespace.
+- Create Redis and login Secrets.
+- Deploy the application using Helm.
+- Resolve the Ingress addon issue.
+- Test the login page, API endpoints, and Redis connectivity.
+- Capture screenshots for PROOF.md.
+
+### Next Steps
+- Complete NetworkPolicy validation.
+- Create the namespace and Kubernetes Secrets.
+- Deploy the Bluemarble application.
+- Verify that the frontend, API, and Redis pods are running.
+---
+
+## Day 4 - 26 December 2026
+
+### Tasks Completed
+- Continued working on the Bluemarble capstone project.
+- Verified the Kubernetes NetworkPolicy configuration.
+- Created the Bluemarble namespace.
+- Configured Kubernetes Secrets for Redis and login credentials.
+- Deployed the Bluemarble application using Helm.
+- Verified that the API, frontend, and Redis pods were running.
+- Confirmed that both API replicas were available.
+- Verified the Redis StatefulSet, Services, and NetworkPolicy.
+- Successfully deployed the application after temporarily disabling Ingress.
+- Confirmed that the Helm release status was deployed.
+
+### Commands Used
+- helm template
+- helm lint
+- helm upgrade --install
+- helm status bluemarble -n bluemarble
+- kubectl get pods -n bluemarble
+- kubectl get svc -n bluemarble
+- kubectl get networkpolicy -n bluemarble
+
+### Issues Faced
+- Helm installation failed because the NGINX Ingress admission webhook was unavailable.
+- Kubernetes reported connection refused while validating the Ingress resource.
+
+### Debugging Performed
+- Investigated the Helm deployment failure.
+- Identified the Ingress admission webhook as the deployment blocker.
+- Temporarily excluded the Ingress template.
+- Redeployed the application successfully.
+- Verified that the application pods were running.
+
+### Next Steps
+- Test the application using port forwarding.
+- Verify API connectivity and Redis visitor counting.
+- Continue troubleshooting Ingress.
+- Test the frontend webpage.
+
+---
+
+## Day 5 - 27 December 2026
+
+### Tasks Completed
+- Continued investigating the Minikube Ingress configuration.
+- Reviewed the Ingress controller and admission webhook issues.
+- Verified the frontend and API connectivity using Kubernetes port forwarding.
+- Accessed the Bluemarble frontend webpage through localhost:8090.
+- Verified that the login interface and required application fields were displayed.
+- Configured NGINX to forward API requests to the Flask backend.
+- Successfully tested the /api/visits endpoint.
+- Confirmed that the API returned the welcome message, pod name, version, and visitor count.
+- Verified that the Redis visitor counter was functioning.
+- Reviewed the login endpoint and identified the remaining authentication issue.
+- Worked on the configuration approach for displaying username and demo password values from Kubernetes ConfigMap and Secret.
+
+### Commands Used
+- kubectl get pods -n ingress-nginx
+- kubectl get events -n ingress-nginx --sort-by=.lastTimestamp
+- kubectl port-forward -n bluemarble svc/bluemarble-api 5000:5000
+- kubectl port-forward -n bluemarble svc/bluemarble-frontend 8090:80
+- curl http://localhost:8090/api/visits
+- curl -X POST http://localhost:8090/api/login
+- kubectl rollout restart deployment/bluemarble-frontend -n bluemarble
+
+### Issues Faced
+- Ingress controller configuration was not fully resolved.
+- Port 8080 was already being used by Jenkins.
+- The frontend initially displayed an API 404 error.
+- The login endpoint returned HTTP 404.
+
+### Debugging Performed
+- Used Kubernetes port forwarding to access the application without Ingress.
+- Changed the local frontend port from 8080 to 8090.
+- Investigated the API 404 error.
+- Updated NGINX routing to forward /api requests to Flask.
+- Tested API connectivity using curl.
+- Confirmed that /api/visits returned HTTP 200.
+- Identified that the login endpoint required further implementation.
+
+### Results
+- Bluemarble frontend was accessible through localhost:8090.
+- NGINX successfully communicated with the Flask API.
+- The /api/visits endpoint returned the expected JSON response.
+- Redis visitor counting worked successfully.
+- Login authentication and automatic configuration updates remained pending.
+
+### Next Steps
+- Complete the login API functionality.
+- Display username and demo password from ConfigMap and Secret.
+- Verify automatic configuration updates.
+- Resolve the Ingress controller issue.
+- Test Redis persistence, Helm upgrades, rollbacks, and HPA scaling.
+
+---

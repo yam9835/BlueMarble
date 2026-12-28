@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "api.name" . }}-config
+  labels:
+    {{- include "api.labels" . | nindent 4 }}
+data:
+  WELCOME_MESSAGE: {{ .Values.welcomeMessage | quote }}
+  LOG_LEVEL: {{ .Values.logLevel | quote }}
+  APP_VERSION: {{ .Values.global.imageTag | quote }}
+  APP_USERNAME: {{ .Values.username | default "demo-user" | quote }}

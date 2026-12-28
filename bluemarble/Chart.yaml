@@ -1,0 +1,19 @@
+apiVersion: v2
+name: bluemarble
+description: Bluemarble three-tier application using Helm and Kubernetes
+type: application
+version: 0.1.0
+appVersion: "v1"
+
+dependencies:
+  - name: frontend
+    version: 0.1.0
+    repository: file://charts/frontend
+
+  - name: api
+    version: 0.1.0
+    repository: file://charts/api
+
+  - name: redis
+    version: 0.1.0
+    repository: file://charts/redis

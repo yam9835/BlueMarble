@@ -1,0 +1,12 @@
+dependencies:
+- name: frontend
+  repository: file://charts/frontend
+  version: 0.1.0
+- name: api
+  repository: file://charts/api
+  version: 0.1.0
+- name: redis
+  repository: file://charts/redis
+  version: 0.1.0
+digest: sha256:d05438531df25e896fb5f65fbabd343811565fc2119e47231907f0a1bfe0c0cd
+generated: "2026-12-26T17:22:45.0381979+05:30"

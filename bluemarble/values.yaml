@@ -1,0 +1,41 @@
+global:
+  environment: dev
+  imageTag: v1
+
+frontend:
+  replicaCount: 1
+
+  resources:
+    requests:
+      cpu: "25m"
+      memory: "32Mi"
+    limits:
+      cpu: "100m"
+      memory: "64Mi"
+
+api:
+  replicaCount: 2
+  welcomeMessage: "Welcome to Bluemarble"
+  logLevel: INFO
+  username: "demo-user"
+
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+
+redis:
+  persistence:
+    enabled: true
+    size: 1Gi
+
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
