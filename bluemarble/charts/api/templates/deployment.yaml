@@ -44,15 +44,21 @@ spec:
                   name: {{ .Release.Name }}-redis-secret
                   key: redis-password
 
-            - name: APP_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: bluemarble-login-secret
-                  key: login-password
+            - name: APP_VERSION
+              value: {{ .Values.global.imageTag | quote }}
 
           envFrom:
             - configMapRef:
                 name: {{ include "api.name" . }}-config
+
+          volumeMounts:
+            - name: app-config
+              mountPath: /etc/bluemarble/config
+              readOnly: true
+
+            - name: demo-secret
+              mountPath: /etc/bluemarble/demo-secret
+              readOnly: true
 
           livenessProbe:
             httpGet:
@@ -70,3 +76,12 @@ spec:
 
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+
+      volumes:
+        - name: app-config
+          configMap:
+            name: {{ include "api.name" . }}-config
+
+        - name: demo-secret
+          secret:
+            secretName: bluemarble-login-secret
