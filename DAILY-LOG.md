@@ -241,3 +241,40 @@
 - Test Redis persistence, Helm upgrades, rollbacks, and HPA scaling.
 
 ---
+## Day 6 - 28 December 2026
+
+### Tasks Completed
+- Resolved the Ingress controller issue.
+- Applied the Bluemarble Ingress using Helm upgrade.
+- Added the bluemarble.local entry to the hosts file.
+- Accessed the application at http://bluemarble.local.
+- Verified successful login with correct credentials.
+- Verified that a wrong username or password shows an error message.
+
+### Commands Used
+- kubectl get pods -n ingress-nginx
+- kubectl get events -n ingress-nginx --sort-by=.lastTimestamp
+- minikube image ls
+- kubectl replace --force -f <job>.yaml
+- kubectl set image deployment/ingress-nginx-controller controller=<image:tag> -n ingress-nginx
+- kubectl rollout status deployment/ingress-nginx-controller -n ingress-nginx
+- helm upgrade bluemarble ./bluemarble -n bluemarble -f ./bluemarble/values-dev.yaml
+- minikube tunnel
+- curl -i -H "Host: bluemarble.local" http://127.0.0.1/
+
+### Issues Faced
+- Ingress admission and controller pods failed with ImagePullBackOff.
+- The webhook certificate Secret was initially missing.
+- The browser showed a DNS error for bluemarble.local.
+- The welcome message configuration was unavailable because the files were not mounted in the API pod.
+
+### Debugging Performed
+- Removed the SHA256 digest from the admission Jobs and controller image.
+- Added the hosts file entry for name resolution.
+- Checked the API pod paths and worked on the ConfigMap and Secret volume mounts.
+
+### Next Steps
+- Verify automatic updates for ConfigMap and Secret changes.
+- Test health probes, NetworkPolicy, HPA and helm test.
+- Test upgrade, rollback and Redis persistence.
+- Complete PROOF.md, README.md and TROUBLESHOOTING.md.

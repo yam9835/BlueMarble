@@ -4,7 +4,7 @@ welcomeMessage: "Welcome to Bluemarble"
 
 logLevel: INFO
 
-username: "demo-user"
+username: "yamini"
 
 resources:
   requests:
